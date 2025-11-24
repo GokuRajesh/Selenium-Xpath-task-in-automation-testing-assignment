@@ -1,0 +1,284 @@
+Selenium Xpath task in automation
+testing
+
+1. Identify the departure city in HOME Page by using name and xpath
+
+package excercise_2;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.support.ui.Select;
+
+public class p1 {
+
+	public static void main(String[] args) throws InterruptedException {
+		// TODO Auto-generated method stub
+		WebDriver driver=new EdgeDriver();
+		driver.get("https://blazedemo.com/");
+		Select selector=new Select(driver.findElement(By.name("fromPort")));
+		selector=new Select(driver.findElement(By.xpath("//select[@name='fromPort']")));
+		WebElement op1=selector.getFirstSelectedOption();
+		String option1=op1.getText();
+		System.out.println("first option "+option1);
+		Thread.sleep(5000);
+		driver.quit();
+		///html/body/div[3]/form/select[1]
+	}
+
+}
+
+2. Verify the text Welcome to the Simple Travel Agency! present in the HOME page
+
+package excercise_2;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.edge.EdgeDriver;
+
+public class p2 {
+
+	public static void main(String[] args) throws InterruptedException {
+		// TODO Auto-generated method stub
+		WebDriver driver=new EdgeDriver();
+		driver.get("https://blazedemo.com/");
+		WebElement heading=driver.findElement(By.xpath("//*[contains(text(),'Welcome to the Simple Travel Agency!')]"));
+		System.out.println(heading.getText());
+		if(heading.getText().equals("Welcome to the Simple Travel Agency!")) {
+			System.out.println("verification success");
+		}
+		else {
+			System.out.println("verification failed");
+		}
+		Thread.sleep(5000);
+		driver.quit();
+	}
+
+}
+
+
+3. Identify the Find Flights button in the HOME page using xpath and class name
+
+package excercise_2;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.edge.EdgeDriver;
+
+public class p3 {
+
+	public static void main(String[] args) throws InterruptedException {
+		// TODO Auto-generated method stub
+		WebDriver driver=new EdgeDriver();
+		driver.get("https://blazedemo.com/");
+		//WebElement flights=driver.findElement(By.xpath("//input[@value='Find Flights']"));
+		WebElement flights =
+				driver.findElement(By.xpath("//input[contains(@class, 'btn') and contains(@class, 'btn-primary')]"));
+		flights.click();
+		Thread.sleep(5000);
+		driver.quit();
+	}
+
+}
+
+4. Click the link "destination of the week! The Beach!" by using partial link text as "destination";
+
+package excercise_2;
+
+import java.sql.Driver;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.edge.EdgeDriver;
+
+public class p4 {
+
+	public static void main(String[] args) throws InterruptedException {
+		// TODO Auto-generated method stub
+		WebDriver driver=new EdgeDriver();
+		driver.get("https://blazedemo.com/");
+		WebElement link=driver.findElement(By.partialLinkText("destination"));
+		link.click();
+		Thread.sleep(5000);
+		driver.quit();
+	}
+
+}
+
+5. Click the link "Home" and navigate to Login page and ensure the check box in not selected
+
+package excercise_2;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.edge.EdgeDriver;
+
+public class p5 {
+
+	public static void main(String[] args) throws InterruptedException {
+		// TODO Auto-generated method stub
+		WebDriver driver=new EdgeDriver();
+		driver.get("https://blazedemo.com/");
+		WebElement home=driver.findElement(By.linkText("home"));
+		home.click();
+		WebElement checkbox=driver.findElement(By.xpath("//input[@name='remember']"));
+		if(checkbox.isSelected()) {
+			System.out.println("Checkbox is selected");
+		}else {
+			System.out.println("Checkbox is not selected");
+		}
+		Thread.sleep(5000);
+		driver.quit();
+	}
+
+}
+
+6. Verify the login label present in the page
+
+package excercise_2;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.edge.EdgeDriver;
+
+public class p6 {
+
+	public static void main(String[] args) throws InterruptedException {
+		// TODO Auto-generated method stub
+		WebDriver driver=new EdgeDriver();
+		driver.get("https://blazedemo.com/");
+		WebElement home=driver.findElement(By.linkText("home"));
+		home.click();
+		WebElement checkbox=driver.findElement(By.xpath("//*[contains(text(),'Login')]"));
+		System.out.println(checkbox.getText());
+		if(checkbox.getText()!=null) {
+			System.out.println("verification success");
+		}
+		else {
+			System.out.println("verification failed");
+		}
+		Thread.sleep(5000);
+		driver.quit();
+	}
+
+}
+
+7. Click on "Find flights" from the HOME page and in next page identify the no of buttons with the
+text "Choose This Flight"
+
+package excercise_2;
+
+import java.util.List;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.edge.EdgeDriver;
+
+public class p7 {
+
+	public static void main(String[] args) throws InterruptedException {
+		// TODO Auto-generated method stub
+		WebDriver driver=new EdgeDriver();
+		driver.get("https://blazedemo.com/");
+		WebElement flights=driver.findElement(By.xpath("//input[@value='Find Flights']"));
+		flights.click();
+		List<WebElement> choose=
+				driver.findElements(By.xpath("//input[@value='Choose This Flight']"));
+		System.out.println("no of buttons "+choose.size());
+		Thread.sleep(5000);
+		driver.quit();
+	}
+
+}
+
+
+8. In the Jpetstore application, click the link "Enter the Store" using Xpath
+
+package excercise_2;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.edge.EdgeDriver;
+
+public class p8 {
+
+	public static void main(String[] args) throws InterruptedException {
+		// TODO Auto-generated method stub
+		WebDriver driver=new EdgeDriver();
+		driver.get("https://petstore.octoperf.com/");
+		WebElement link=driver.findElement(By.linkText("Enter the Store"));
+		link.click();
+		Thread.sleep(5000);
+		driver.quit();
+	}
+
+}
+
+9. In the Jpetstore application, HOME page ensure the text "Welcome to JPetStore 6" has been
+displayed or not
+
+package excercise_2;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.edge.EdgeDriver;
+
+public class p9 {
+
+	public static void main(String[] args) throws InterruptedException {
+		// TODO Auto-generated method stub
+		WebDriver driver=new EdgeDriver();
+		driver.get("https://petstore.octoperf.com/");
+		WebElement check=driver.findElement(By.xpath("//*[contains(text(),'Welcome to JPetStore 6')]"));
+		System.out.println(check.getText());
+		Thread.sleep(5000);
+		if(check.getText().equals("Welcome to JPetStore 6")) {
+			System.out.println("test passed");
+		}
+		else {
+			System.out.println("test failed");
+		}
+		driver.quit();
+
+	}
+
+}
+
+10. In the Jpetstore, open the main page, click on the "Enter the Store". In the next page
+find the no of images under the div = MainImageContent
+
+package excercise_2;
+
+import java.util.List;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.edge.EdgeDriver;
+
+public class p10 {
+
+	public static void main(String[] args) throws InterruptedException {
+		// TODO Auto-generated method stub
+		WebDriver driver=new EdgeDriver();
+		driver.get("https://petstore.octoperf.com/");
+		WebElement link=driver.findElement(By.linkText("Enter the Store"));
+		link.click();
+		WebElement maindiv=driver.findElement(By.xpath("//div[@id='MainImageContent']")); 
+		// adding /img at the end also works
+		List<WebElement> images=maindiv.findElements(By.tagName("img"));
+		System.out.println(images.size());
+		Thread.sleep(5000);
+		driver.quit();
+	}
+
+}
